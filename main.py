@@ -202,7 +202,8 @@ def clique_alpha(adj, verts):
             elif size + 1 > best[0]:
                 best[0] = size + 1
 
-    start = sorted(range(k), key=lambda i: comp[i].bit_count())
+    comp_degree = [mask.bit_count() for mask in comp]
+    start = sorted(range(k), key=comp_degree.__getitem__)
     ordered, colours = colour_sort(start)
     expand(0, ordered, colours)
     return best[0]
